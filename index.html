@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>순천 더포레스트 중해마루힐</title>
-<meta name="description" content="순천 더포레스트 중해마루힐 · 선시공 후분양 즉시 입주 테라스하우스. 84A 실제 분양가 3억 3,300만 원, 입주축하금 최대 1억 2,900만 원 지원.">
+<meta name="description" content="순천 더포레스트 중해마루힐 · 선시공 후분양 즉시 입주 테라스하우스. 실제 단지 정문과 84A 샘플하우스 실사진 공개. 84A 실제 분양가 3억 3,300만 원, 입주축하금 최대 1억 2,900만 원 지원.">
 <meta property="og:title" content="순천 더포레스트 중해마루힐">
-<meta property="og:description" content="선시공 후분양 · 즉시 입주 · 순천 마지막 2~3억대 테라스하우스. 84A 실제 분양가 3억 3,300만 원 · 입주축하금 최대 1억 2,900만 원 지원.">
-<meta property="og:image" content="https://love302301-commits.github.io/jubilant-disco/birdview.jpg">
+<meta property="og:description" content="선시공 후분양 · 즉시 입주 · 실제 단지·84A 샘플하우스 실사진 공개. 순천 마지막 2~3억대 테라스하우스. 84A 실제 분양가 3억 3,300만 원 · 입주축하금 최대 1억 2,900만 원 지원.">
+<meta property="og:image" content="https://love302301-commits.github.io/jubilant-disco/real_gate.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://love302301-commits.github.io/jubilant-disco/">
 <meta property="og:locale" content="ko_KR">
@@ -582,6 +582,63 @@
     cursor: pointer;
   }
 
+  /* Real photo gallery */
+  .real-photo-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(194, 155, 87, 0.16);
+    border: 1px solid rgba(194, 155, 87, 0.45);
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  @media (prefers-color-scheme: dark) {
+    .real-photo-note { color: var(--gold-light); }
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .photo-grid.two { grid-template-columns: 1fr; }
+  @media (min-width: 640px) {
+    .photo-grid { grid-template-columns: repeat(3, 1fr); }
+    .photo-grid.two { grid-template-columns: repeat(2, 1fr); }
+  }
+  .photo-card {
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-card .ph { width: 100%; aspect-ratio: 9 / 16; background: #dfe4e0; overflow: hidden; }
+  .photo-card.land .ph { aspect-ratio: 16 / 9; }
+  .photo-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-card figcaption { padding: 10px 12px 12px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .photo-card figcaption strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+  .photo-card.hide { display: none; }
+  .photo-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .photo-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
   footer {
     padding: 26px 0 calc(94px + env(safe-area-inset-bottom));
     font-size: 12.5px;
@@ -645,8 +702,8 @@
       </div>
 
       <div class="hero-img-card">
-        <img src="birdview.jpg" alt="순천 더포레스트 중해마루힐 조감도">
-        <div class="hero-img-cap">단지 조감도 (소비자 이해를 돕기 위한 이미지로 실제와 다를 수 있습니다)</div>
+        <img src="real_gate.jpg" alt="순천 더포레스트 중해마루힐 실제 정문 전경" width="1280" height="721" fetchpriority="high">
+        <div class="hero-img-cap">실제 단지 정문 전경 · THE FOREST MARUHILL (2026년 12월 현장 촬영)</div>
       </div>
     </div>
   </div>
@@ -655,6 +712,8 @@
 <nav class="nav-strip" aria-label="섹션 이동">
   <div class="nav-scroll">
     <a class="chip active" href="#price">분양가·혜택</a>
+    <a class="chip" href="#exterior">실사 외관·테라스</a>
+    <a class="chip" href="#sample">84 샘플하우스 실사</a>
     <a class="chip" href="#market">주변 시세 비교</a>
     <a class="chip" href="#types">평형·평면도</a>
     <a class="chip" href="#future">개발호재</a>
@@ -732,6 +791,111 @@
 
     <div class="note-box">
       ※ 분양가·입주축하금 및 잔여 동·호수 조건은 시점에 따라 변경될 수 있으니 방문·전화 상담 시 당일 기준으로 최종 확인해 주세요.
+    </div>
+  </section>
+
+  <section id="exterior">
+    <h2 class="sec-title">단지 외관 &amp; 테라스 실사</h2>
+    <p class="sec-desc">2026년 12월 현장에서 직접 촬영한 실제 단지 모습입니다. 선시공 후분양으로 사용승인(2024년 6월)을 마쳤고, 단지 안에 꾸며진 실제 84A㎡ 샘플하우스를 직접 둘러본 뒤 바로 입주하실 수 있습니다.</p>
+    <div class="real-photo-note">📷 실제 현장 촬영 · 선시공 후분양 · 즉시 입주 가능</div>
+
+    <div class="photo-grid two">
+      <figure class="photo-card land">
+        <div class="ph"><img src="real_gate_2.jpg" alt="순천 더포레스트 중해마루힐 정문과 단지 전경 실사" loading="lazy" width="1280" height="721"></div>
+        <figcaption><strong>정문 · 단지 전경</strong>THE FOREST MARUHILL 문주와 101~108동 전경 (2026.12 촬영)</figcaption>
+      </figure>
+      <figure class="photo-card land">
+        <div class="ph"><img src="real_gate_sun.jpg" alt="정문 문주와 103동 외관 실사" loading="lazy" width="1280" height="721"></div>
+        <figcaption><strong>정문 문주 · 103동</strong>햇살 아래 바라본 103동 외관</figcaption>
+      </figure>
+    </div>
+
+    <div class="photo-grid two" style="margin-top:12px;">
+      <figure class="photo-card">
+        <div class="ph"><img src="real_bldg103.jpg" alt="103동 외관과 단지 조형물 실사" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>103동 외관 · 단지 조형물</strong>단지 안 조경과 103동 입면</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <div class="ph"><img src="real_terrace.jpg" alt="실제 세대 테라스와 발코니 — 석재 난간과 외부 수전" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>실제 테라스 · 발코니</strong>석재 난간으로 마감된 전 세대 테라스/발코니. 외부 수전(수도꼭지)도 설치되어 있습니다.</figcaption>
+      </figure>
+    </div>
+
+    <div class="note-box">
+      ※ 위 사진은 2026년 12월 촬영한 실제 단지·세대 모습입니다. 조경·시설물의 계절별 상태는 다를 수 있습니다.
+    </div>
+  </section>
+
+  <section id="sample">
+    <h2 class="sec-title">84A㎡ 샘플하우스 실사 갤러리</h2>
+    <p class="sec-desc">실제 단지 안에 꾸며진 84A㎡(31.18평) 샘플하우스를 2026년 12월 직접 촬영했습니다. 무상 옵션(드레스룸 · 거실 아트월 · 냉장고장 · 팬트리 · 자녀방 붙박이장 등)을 실제 세대에서 그대로 확인하실 수 있습니다.</p>
+    <div class="real-photo-note">🏠 84A㎡ 샘플하우스 실사 · 총 13컷 · 2026년 12월 촬영</div>
+
+    <div class="type-tabs" role="tablist" aria-label="샘플하우스 사진 분류">
+      <button class="photo-btn active" type="button" data-filter="all">전체 보기</button>
+      <button class="photo-btn" type="button" data-filter="living">거실·주방</button>
+      <button class="photo-btn" type="button" data-filter="master">안방·드레스룸</button>
+      <button class="photo-btn" type="button" data-filter="room">아이방·서재</button>
+      <button class="photo-btn" type="button" data-filter="bath">욕실·다용도실</button>
+    </div>
+
+    <div class="photo-grid" id="sampleGrid">
+      <figure class="photo-card" data-cat="living">
+        <div class="ph"><img src="real_living_1.jpg" alt="84A 샘플하우스 거실 아트월과 콘솔 수납장" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>거실 — 아트월 &amp; 콘솔 수납</strong>무상 옵션인 거실 아트월과 낮은 콘솔 수납장</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="living">
+        <div class="ph"><img src="real_living_2.jpg" alt="84A 샘플하우스 거실 소파와 창가 채광" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>거실 — 소파 &amp; 창가 채광</strong>우드 바닥과 대형 창으로 채광이 들어오는 거실</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="living">
+        <div class="ph"><img src="real_kitchen_1.jpg" alt="84A 샘플하우스 주방 싱크대와 냉장고장·팬트리" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>주방 — 싱크대 &amp; 냉장고장·팬트리</strong>무상 옵션인 냉장고장·팬트리 자리와 주방 수납·싱크대</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="master">
+        <div class="ph"><img src="real_master_1.jpg" alt="84A 샘플하우스 안방 침대와 발코니 방향" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>안방 — 침대 &amp; 발코니 방향</strong>안방 침대와 발코니로 통하는 유리 도어</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="master">
+        <div class="ph"><img src="real_master_2.jpg" alt="84A 샘플하우스 안방 침대 헤드와 발코니 뷰" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>안방 — 침대 헤드 &amp; 발코니 뷰</strong>침대 헤드와 화분이 놓인 안방 발코니</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="master">
+        <div class="ph"><img src="real_master_balcony.jpg" alt="84A 샘플하우스 안방 발코니" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>안방 발코니</strong>안방에서 본 발코니 — 유리 도어와 화분</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="master">
+        <div class="ph"><img src="real_dressroom.jpg" alt="84A 샘플하우스 드레스룸 내부" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>드레스룸</strong>무상 옵션인 안방 드레스룸 내부 (행잉·수납)</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="master">
+        <div class="ph"><img src="real_powder.jpg" alt="84A 샘플하우스 파우더룸과 드레스룸" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>파우더룸 &amp; 드레스룸</strong>드레스룸과 이어지는 파우더룸(화장대)</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="room">
+        <div class="ph"><img src="real_kidsroom.jpg" alt="84A 샘플하우스 핑크 아이방" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>작은방 1 — 핑크 아이방</strong>핑크 포인트 가구와 화장대가 놓인 아이방</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="room">
+        <div class="ph"><img src="real_study.jpg" alt="84A 샘플하우스 서재·티테이블 작은방" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>작은방 2 — 서재·티테이블</strong>티테이블과 조명이 놓인 서재형 작은방</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="bath">
+        <div class="ph"><img src="real_bath_main.jpg" alt="84A 샘플하우스 공용 욕실 욕조와 세면대" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>공용 욕실 — 욕조 &amp; 세면대</strong>욕조·샤워기·세면대·수납장이 갖춰진 욕실</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="bath">
+        <div class="ph"><img src="real_bath_shower.jpg" alt="84A 샘플하우스 샤워부스" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>샤워부스</strong>유리 파티션으로 분리된 샤워부스</figcaption>
+      </figure>
+      <figure class="photo-card" data-cat="bath">
+        <div class="ph"><img src="real_laundry.jpg" alt="84A 샘플하우스 다용도실·세탁실" loading="lazy" width="721" height="1280"></div>
+        <figcaption><strong>다용도실 · 세탁실</strong>세탁기·수전·배수구가 준비된 다용도실</figcaption>
+      </figure>
+    </div>
+
+    <div class="note-box">
+      ※ 사진은 84A㎡ 샘플하우스 실사(2026년 12월 촬영)이며, 사진 속 가구·소품은 연출용으로 실제 입주 세대와 마감이 다를 수 있습니다.
     </div>
   </section>
 
@@ -890,12 +1054,12 @@
 
     <div class="img-pair">
       <div class="media-card">
-        <img src="terrace_night.jpg" alt="테라스 연출 이미지">
-        <div class="media-cap">전 세대 테라스 설계 연출 이미지</div>
+        <img src="terrace_night.jpg" alt="야간 테라스 예시 CG">
+        <div class="media-cap">야간 테라스 예시 CG (참고 이미지) — 실제 테라스 모습은 위 실사 외관·테라스 사진을 참고하세요</div>
       </div>
       <div class="media-card">
-        <img src="attic_cg.jpg" alt="다락방 연출 이미지">
-        <div class="media-cap">최상층(78B·84C) 다락방 연출 이미지</div>
+        <img src="attic_cg.jpg" alt="다락방 참고 CG">
+        <div class="media-cap">최상층(78B·84C) 다락방 참고 CG</div>
       </div>
     </div>
   </section>
@@ -961,7 +1125,7 @@
 
   <section id="visit" style="border-bottom:0;">
     <div class="inquiry-box">
-      <h3>모델하우스 방문 예약 · 잔여세대 문의</h3>
+      <h3>샘플하우스 방문 예약 · 잔여세대 문의</h3>
       <p>84A 샘플하우스를 직접 둘러보시고 동·호수별 실입주 조건을 편하게 상담받아 보세요.</p>
 
       <div class="form-row">
@@ -1024,6 +1188,20 @@
     c.addEventListener('click', function () {
       chips.forEach(function (x) { x.classList.remove('active'); });
       c.classList.add('active');
+    });
+  });
+
+  var photoBtns = document.querySelectorAll('.photo-btn');
+  var photoCards = document.querySelectorAll('#sampleGrid .photo-card');
+  photoBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      photoBtns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      photoCards.forEach(function (c) {
+        var show = (f === 'all' || c.getAttribute('data-cat') === f);
+        c.classList.toggle('hide', !show);
+      });
     });
   });
 
